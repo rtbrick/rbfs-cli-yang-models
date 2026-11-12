@@ -769,9 +769,11 @@ submodule rtbrick-qos {
                 }
             }
             leaf scheduler-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure interface scheduler map profile";
+                type leafref {
+                    path "../../scheduler-map/scheduler-map-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -823,9 +825,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf classifier-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure classifier profile name";
+                type leafref {
+                    path "../../classifier/classifier-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -838,9 +842,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf class-queue-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure class-queue-map profile name";
+                type leafref {
+                    path "../../class-queue-map/class-queue-map-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -853,9 +859,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf remark-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure remark-map profile name";
+                type leafref {
+                    path "../../remark-map/remark-map-name";
+                }
                 must 'count(../../remark-map[remark-map-name=current()]/remark-type[remark-type="exp"]) = 0' {
                         error-message "Cannot add remark profile with remark-type exp in qos profile";
                 }
@@ -871,9 +879,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf class-policer-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure class-policer-map profile name";
+                type leafref {
+                    path "../../class-policer-map/class-policer-map-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -886,9 +896,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf policer-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure policer profile name";
+                type leafref {
+                    path "../../policer/policer-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -901,9 +913,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf scheduler-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure scheduler-map profile name";
+                type leafref {
+                    path "../../scheduler-map/scheduler-map-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -1121,6 +1135,9 @@ submodule rtbrick-qos {
                     "type"    : "qos_shaper_config_table"
                 }
             }';
+            must "shaping-rate-high or shaping-rate-low" {
+                error-message "At least one of the attribute shaping-rate-high or shaping-rate-low must be configured";
+            }
             leaf shaper-name {
                 type rtb-qos-types:type-qos-string;
                 description
@@ -1254,9 +1271,11 @@ submodule rtbrick-qos {
                 }
             }';
             leaf classifier-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure classifier profile name";
+                type leafref {
+                    path "../../classifier/classifier-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -1284,7 +1303,9 @@ submodule rtbrick-qos {
                 }';
             }
             leaf l2tp-classifier-name {
-                type rtb-qos-types:type-qos-string;
+                type leafref {
+                    path "../../classifier/classifier-name";
+                }
                 description
                     "Configure classifier profile name";
                 reference
@@ -1299,7 +1320,9 @@ submodule rtbrick-qos {
                 }';
             }
             leaf l2tp-remark-map-name {
-                type rtb-qos-types:type-qos-string;
+                type leafref {
+                    path "../../remark-map/remark-map-name";
+                }
                 description
                     "Configure remark-map profile name";
                 reference
@@ -1325,9 +1348,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf remark-map-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure remark-map profile name";
+                type leafref {
+                    path "../../remark-map/remark-map-name";
+                }
                 must 'count(../../instance[remark-map-name=current()]) = 0' {
                     error-message "Global remark-map-name cannot be associated with other instances";
                 }
@@ -1372,6 +1397,7 @@ submodule rtbrick-qos {
             }
             leaf queue-size {
                 type uint32;
+                mandatory true;
                 description
                     "Configure QoS queue size (bytes)";
                 reference
@@ -1382,9 +1408,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf shaper-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure QoS shaper profile name";
+                type leafref {
+                    path "../../shaper/shaper-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -1510,9 +1538,11 @@ submodule rtbrick-qos {
                 }';
             }
             leaf shaper-name {
-                type rtb-qos-types:type-qos-string;
                 description
                     "Configure shaper profile name";
+                type leafref {
+                    path "../../shaper/shaper-name";
+                }
                 reference
                 '{
                     "attribute-getter" : {
@@ -1598,7 +1628,9 @@ submodule rtbrick-qos {
                     }';
                 }
                 leaf queue-name {
-                   type rtb-qos-types:type-qos-string;
+                    type leafref {
+                        path "../../../queue/queue-name";
+                    }
                    must 'count(../../class[queue-name = current()]) <= 1' {
                        error-message "Class to queue mapping should be unique";
                    }
@@ -2146,6 +2178,9 @@ submodule rtbrick-qos {
                         "attribute" : "mode"
                     }
                 }';
+                must "not(../levels = 4 and (. = 'single-level' or . = 'single-level-large-bucket'))" {
+                    error-message "The single-level and single-level-large-bucket modes are not supported for policer level 4 configuration";
+                }
             }
         } // list  policer
     } //grouping qos-policer-top
@@ -2232,9 +2267,11 @@ submodule rtbrick-qos {
                     }
                 }';
                 leaf group-name {
-                    type rtb-qos-types:type-qos-string;
                     description
                         "Configure queue group name";
+                    type leafref {
+                        path "../../../queue-group/queue-group-name";
+                    }
                     reference
                     '{
                         "attribute-getter" : {
@@ -2245,6 +2282,9 @@ submodule rtbrick-qos {
                             }
                         }
                     }';
+                }
+                must "count(queue-name) <= ../../queue-group[queue-group-name = current()/group-name]/queue-numbers" {
+                    error-message "Number of queues in the scheduler-map exceeds the queue-numbers configured for the queue-group";
                 }
                 list queue-name {
                     key 'name';
@@ -2259,10 +2299,11 @@ submodule rtbrick-qos {
                         }
                     }';
                     leaf name {
-                        type rtb-qos-types:type-qos-string;
                         description
                             "Configure queue profile name";
-
+                        type leafref {
+                            path "../../../../queue/queue-name";
+                        }
                         reference
                         '{
                             "attribute-getter" : {
@@ -2286,9 +2327,11 @@ submodule rtbrick-qos {
                         }';
                     }
                     leaf parent-scheduler-name {
-                        type rtb-qos-types:type-qos-string;
                         description
                             "Configure parent scheduler profile name";
+                        type leafref {
+                            path "../../../scheduler-name/name";
+                        }
                         reference
                         '{
                             "attribute-getter" : {
@@ -2325,6 +2368,9 @@ submodule rtbrick-qos {
                     }
                     leaf port-connection {
                         type type-qos-scheduler-map-queue-connection-type;
+                        must 'not(../parent-scheduler-name)' {
+                            error-message "Queue to port connection cannot be configured when parent-scheduler is configured";
+                        }
                         description
                             "Configure port connection";
                         reference
@@ -2349,9 +2395,11 @@ submodule rtbrick-qos {
                     }
                 }';
                 leaf name {
-                    type rtb-qos-types:type-qos-string;
                     description
                         "Configure scheduler profile name";
+                    type leafref {
+                        path "../../../scheduler/scheduler-name";
+                    }
                     reference
                     '{
                         "attribute-getter" : {
@@ -2364,9 +2412,11 @@ submodule rtbrick-qos {
                     }';
                 }
                 leaf parent-scheduler-name {
-                    type rtb-qos-types:type-qos-string;
                     description
                         "Configure parent scheduler profile name";
+                    type leafref {
+                        path "../../../scheduler/scheduler-name";
+                    }
                     reference
                     '{
                         "attribute-getter" : {
@@ -2565,7 +2615,7 @@ submodule rtbrick-qos {
                 }';
             }
             leaf forward-class {
-                type rtb-qos-types:type-qos-class;
+                type rtb-qos-types:type-qos-forward-class;
                 description
                     "Configure forward class value";
                 reference
@@ -2711,7 +2761,7 @@ submodule rtbrick-qos {
                 }';
             }
             leaf forward-class {
-                type rtb-qos-types:type-qos-class;
+                type rtb-qos-types:type-qos-forward-class;
                 description
                     "Configure forward class value";
                 reference
@@ -2879,7 +2929,7 @@ submodule rtbrick-qos {
                                         }
                                     }';
                                 leaf forward-class {
-                                    type rtb-qos-types:type-qos-class;
+                                    type rtb-qos-types:type-qos-forward-class;
                                     description
                                         "Configure action forward class value";
                                     reference
@@ -3007,7 +3057,7 @@ submodule rtbrick-qos {
                                         }
                                     }';
                                 leaf forward-class {
-                                    type rtb-qos-types:type-qos-class;
+                                    type rtb-qos-types:type-qos-forward-class;
                                     description
                                         "Configure action forward class value";
                                     reference

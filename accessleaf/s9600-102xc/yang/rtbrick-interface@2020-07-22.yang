@@ -342,7 +342,7 @@ submodule rtbrick-interface {
 
     typedef esi-value {
         type string {
-            pattern '0[0-5]:([0-9A-Fa-f]{2}:){8}[0-9A-Fa-f]{2}';
+            pattern '00:([0-9A-Fa-f]{2}:){8}[0-9A-Fa-f]{2}';
             length 29;
         }
     }
@@ -1492,8 +1492,8 @@ submodule rtbrick-interface {
                             "inherit-attribute" : [ "ifp_name" , "logical_unit_id" ]
                         }
                     }';
-                must '../interface-type = "l2vpn-bridge"' {
-                    error-message "ESI should only be configure for l2vpn-bridge interface";
+                must '../interface-type = "l2vpn-bridge" or not(value)' {
+                    error-message "ESI should only be configured for l2vpn-bridge interface";
                 }
                 leaf value {
                     type esi-value;
@@ -1513,6 +1513,9 @@ submodule rtbrick-interface {
                     type esi-mode;
                     description
                         "Configure esi mode";
+                    must '../value' {
+                        error-message "ESI value should be configured for configuring ESI-mode";
+                    }
                     reference
                     '{
                         "attribute-getter" : {
@@ -1523,16 +1526,21 @@ submodule rtbrick-interface {
             }
 
             leaf mac-address {
+                when 'starts-with(../../name, "irb-")';
                 type ietfyang:mac-address;
+                mandatory true;
                 description
-                    "Configure mac address of interface";
-
+                    "MAC address of the interface. Present and required only for IRB interfaces";
                 reference
                 '{
                     "attribute-getter" : {
                         "attribute" : "mac_address"
                     }
                 }';
+            }
+
+            must 'not(contains(../name, "irb-")) or mac-address' {
+                error-message "MAC address is mandatory for IRB interface";
             }
 
             leaf neighbor-preference {

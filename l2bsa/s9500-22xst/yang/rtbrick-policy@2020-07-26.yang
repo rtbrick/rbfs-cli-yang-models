@@ -504,6 +504,11 @@ submodule rtbrick-policy {
                     error-message "Policy statement match rule type must be the same as type defined in the referred policy list.";
                 }
 
+                must "not(../type = 'source' or ../type = 'sub-source' or ../type = 'metric-type') or
+                      number(current()) != number(current())" {
+                    error-message "Match rule of type source/sub-source/metric-type accepts only names, not numeric values.";
+                }
+
                 reference
                 '{
                     "attribute-getter" : {

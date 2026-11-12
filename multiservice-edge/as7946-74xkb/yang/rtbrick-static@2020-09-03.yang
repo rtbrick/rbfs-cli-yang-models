@@ -346,6 +346,7 @@ submodule rtbrick-static {
 
         leaf nexthop-profile {
             type rtb-types:string64;
+
             description
                 "Nexthop profile name";
             reference

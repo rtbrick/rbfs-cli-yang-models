@@ -396,6 +396,17 @@ submodule rtbrick-system {
                             }
                         }';
                    }
+                   leaf smx {
+                        type enable-only-type;
+                        description
+                            "Enable SMA out";
+                        reference
+                        '{
+                            "attribute-getter" : {
+                                "attribute" : "one_pps_smx_out"
+                            }
+                        }';
+                   }
                }
             }
             container global {
