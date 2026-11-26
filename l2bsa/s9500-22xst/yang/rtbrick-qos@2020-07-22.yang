@@ -17,6 +17,8 @@ submodule rtbrick-qos {
         prefix "rtb-qos-types";
     }
 
+    include rtbrick-system;
+
     organization "Rtbrick";
 
     contact
@@ -1396,7 +1398,9 @@ submodule rtbrick-qos {
                 }';
             }
             leaf queue-size {
-                type uint32;
+                type uint32 {
+                    range "1..max";
+                }
                 mandatory true;
                 description
                     "Configure QoS queue size (bytes)";
@@ -2148,6 +2152,7 @@ submodule rtbrick-qos {
                 type uint8 {
                     range "1 | 4";
                 }
+                mandatory true;
                 description
                     "Configure number of policer levels (1 or 4)";
                 reference
@@ -2180,6 +2185,9 @@ submodule rtbrick-qos {
                 }';
                 must "not(../levels = 4 and (. = 'single-level' or . = 'single-level-large-bucket'))" {
                     error-message "The single-level and single-level-large-bucket modes are not supported for policer level 4 configuration";
+                }
+                must "not(. = 'large-bucket' and /config:system/config:platform/config:profile[config:profile_name = '1q'])" {
+                    error-message "The large-bucket mode is not supported on the 1q platform profile; use single-level-large-bucket";
                 }
             }
         } // list  policer

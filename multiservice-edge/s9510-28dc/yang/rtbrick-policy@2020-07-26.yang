@@ -367,14 +367,6 @@ submodule rtbrick-policy {
                         value "6";
                         description "AS path list";
                     }
-                    enum source {
-                        value "14";
-                        description "Source protocol list";
-                    }
-                    enum sub-source {
-                        value "15";
-                        description "Sub source list";
-                    }
                     enum cluster-list {
                         value "7";
                         description "Cluster list";
@@ -499,7 +491,7 @@ submodule rtbrick-policy {
                     error-message "A policy list that is not configured or has been deleted is referenced in policy statements.";
                 }
 
-                must "not(../value-type = 'list') or not(../type) or not(/config:policy/list[name = current()]) or
+                must "not(../value-type = 'list') or not(../type) or ../type = 'label' or not(/config:policy/list[name = current()]) or
                       /config:policy/list[name = current()][type = current()/../type]" {
                     error-message "Policy statement match rule type must be the same as type defined in the referred policy list.";
                 }

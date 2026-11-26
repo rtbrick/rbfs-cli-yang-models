@@ -2108,6 +2108,9 @@ submodule rtbrick-interface {
             key "unit-id";
             description
                 "Configure sub-interface under the physical interface";
+            must 'count(../../../interface-set/interface[name=current()/../name]/unit[unit-id=current()/unit-id]) = 1' {
+               error-message "The L2 IFL is already configured in another interface-set";
+            }
             reference
                 '{
                     "table-getter": {

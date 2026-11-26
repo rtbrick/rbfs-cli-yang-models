@@ -532,8 +532,8 @@ submodule rtbrick-snmp {
                         }
                     }';
                     leaf address {
-                        description "Trap name";
-                        type rtb-types:string512;
+                        description "Trap receiver address";
+                        type rtb-types:string128;
                         reference
                         '{
                             "attribute-getter" : {

@@ -1011,7 +1011,82 @@ submodule rtbrick-system {
                     }
                 }
             }
+                container web-gui {
+                    description "RBFS web GUI configuration";
+                    reference
+                    '{
+                        "table-getter": {
+                        "table-name" : "secure.global.web-gui.config",
+                        "type"   : "web_gui_config_table",
+                        "default-attribute" : [ { "web_gui_name" : "rtbrick"} ]
+                        }
+                    }';
+                    leaf admin-state {
+                        type rtb-types:enable-disable-type;
+                        default "disable";
+                        description "Enable or disable the RBFS web GUI";
+                        reference
+                        '{
+                            "attribute-getter" : {
+                            "attribute" : "enable"
+                            }
+                        }';
+                    }
+                    container tls {
+                        description "X.509 certificate securing the RBFS web GUI.
+                                     self-signed certificate is generated if no certificate is configured.";
+                        reference
+                        '{
+                            "table-getter": {
+                                "table-name" : "secure.global.web-gui.config",
+                                "type"   : "web_gui_config_table",
+                                "default-attribute" : [ { "web_gui_name" : "rtbrick"} ]
+                            }
+                        }';
 
+                        leaf key-plain-text {
+                            type string {
+                                length "1..8192";
+                            }
+                            description "Base64-encoded private key PEM file in plain text";
+                            reference
+                            '{
+                                "attribute-getter" : {
+                                    "attribute" : "tls_key_encrypted",
+                                    "plain-text-password" : true,
+                                    "secret-text-leaf-name" : "key-encrypted-text"
+                                }
+                            }';
+                        }
+                        leaf key-encrypted-text {
+                            type rtb-types:secret-string-type;
+                            description "Base64-encoded private key PEM file in encrypted text";
+                            reference
+                            '{
+                                "attribute-getter" : {
+                                    "attribute" : "tls_key_encrypted"
+                                }
+                            }';
+                        }
+                        leaf certificate {
+                            type string {
+                                length "1..65535";
+                            }
+                            description "Base64-encoded certificate PEM file";
+                            reference
+                            '{
+                                "attribute-getter" : {
+                                    "attribute" : "tls_certificate"
+                                }
+                            }';
+                        }
+                        must "not(key-plain-text and key-encrypted-text)" {
+                            error-message "Please provide either plain text or encrypted text key"; }
+
+                        must "boolean(key-plain-text or key-encrypted-text) = boolean(certificate)" {
+                            error-message "TLS private key and certificate must be configured together"; }
+                }
+            }
             container host {
                 presence "Optional";
                 description "System host information";
