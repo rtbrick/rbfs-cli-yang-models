@@ -62,6 +62,12 @@ function loadData() {
      echo "* umount $mountdir"
      sudo umount "$mountdir"
      sudo rm -rf "temp"
+
+     echo "run yang -> swagger gen"
+     rtb-yang-gen --format swagger --swagger_dir . --swagger_module rtbrick-config -p "$todir/yang/" rtbrick-config@2020-05-16
+     cat "$todir/rtbrick-config_restconf_swagger.json" | jq -S . > "$todir/rtbrick-config_restconf_swagger.tmp"
+     mv "$todir/rtbrick-config_restconf_swagger.tmp" "$todir/rtbrick-config_restconf_swagger.json"
+     echo "yang done"
    done
    sudo chown -R "$USER:$USER" .
 }
